@@ -256,6 +256,11 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line);font-size:.85rem;col
 .hoka .hoka-note{font-size:.92rem;color:var(--ink-2)}
 @media(max-width:760px){.hoka{grid-template-columns:1fr}.rintro video{aspect-ratio:4/3}}
 .buy-card img{height:100%}
+
+/* 2026-12-22 スマホで切れて見えた写真と動画を、縦のまま全体が見えるようにした */
+.rintro video{aspect-ratio:5/8;max-width:400px;margin-inline:auto}
+.todoke .story-item img,.todoke .story-item video{aspect-ratio:3/4}
+@media(max-width:760px){.rintro video{aspect-ratio:5/8;max-width:min(100%,340px)}}
 </style>
 </head>
 <body>
@@ -303,7 +308,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line);font-size:.85rem;col
 <section class="rsec" id="eat">
   <div class="wrap">
     <div class="rintro rv">
-      <video class="av" muted loop playsinline preload="none" poster="soup_poster.jpg" aria-label="できあがった万次郎かぼちゃのポタージュを、おたまですくうところ"><source src="soup.mp4" type="video/mp4"></video>
+      <video class="av" muted loop playsinline preload="none" poster="soup_nabe_poster.jpg" aria-label="できあがった万次郎かぼちゃのポタージュを、おたまですくうところ"><source src="soup_nabe.mp4" type="video/mp4"></video>
       <div>
         <div class="eyebrow">Recipe</div>
         <h2 class="mt10">玉ねぎと一緒に、<br>ポタージュに。</h2>
@@ -360,9 +365,9 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line);font-size:.85rem;col
   <div class="wrap">
     <div class="g-head rv"><div class="eyebrow">From the Field</div><h2 class="mt10">畑から、お届けまで。</h2></div>
     <div class="story-grid">
-      <div class="story-item rv"><video class="av" muted loop playsinline preload="none" poster="shuukaku_poster.jpg" aria-label="はさみで、万次郎かぼちゃの茎を切って収穫するところ"><source src="shuukaku.mp4" type="video/mp4"></video><h3>1玉ずつ、はさみで収穫</h3><p>秋に、茎をはさみで切って、1玉ずつ収穫します。</p></div>
-      <div class="story-item rv d1"><img src="tsuijuku.jpg" alt="収穫コンテナに入れて、置いてある万次郎かぼちゃ" loading="lazy" width="1080" height="810"><h3>甘くなるまで、置いておく</h3><p>採ってすぐも美味しいのですが、1〜2ヶ月置いたほうが、甘みが増します。風通しのいいところで、休ませています。</p></div>
-      <div class="story-item rv d2"><img src="hako_card.jpg" alt="ネットで包んで箱に入れた万次郎かぼちゃと、農園のカード" loading="lazy" width="1200" height="900"><h3>レシピ集とカードを、そえて</h3><p>ネットで包んで箱に入れ、レシピ集と農園のカードをそえて、お送りします。</p></div>
+      <div class="story-item rv"><video class="av" muted loop playsinline preload="none" poster="shuukaku_tate_poster.jpg" aria-label="はさみで、万次郎かぼちゃの茎を切って収穫するところ"><source src="shuukaku_tate.mp4" type="video/mp4"></video><h3>1玉ずつ、はさみで収穫</h3><p>秋に、茎をはさみで切って、1玉ずつ収穫します。</p></div>
+      <div class="story-item rv d1"><img src="tsuijuku_tate.jpg" alt="収穫コンテナに入れて、置いてある万次郎かぼちゃ" loading="lazy" width="900" height="1200"><h3>甘くなるまで、置いておく</h3><p>採ってすぐも美味しいのですが、1〜2ヶ月置いたほうが、甘みが増します。風通しのいいところで、休ませています。</p></div>
+      <div class="story-item rv d2"><img src="hako_zentai.jpg" alt="ネットで包んで箱に入れた万次郎かぼちゃと、農園のカード" loading="lazy" width="900" height="1200"><h3>レシピ集とカードを、そえて</h3><p>ネットで包んで箱に入れ、レシピ集と農園のカードをそえて、お送りします。</p></div>
     </div>
   </div>
 </section>
@@ -520,7 +525,7 @@ footer{padding:48px 0 40px;border-top:1px solid var(--line);font-size:.85rem;col
   var save=navigator.connection&&navigator.connection.saveData;
   var hv=document.getElementById('heroV');
   if(hv&&!calm&&!save){
-    hv.src=(window.innerWidth>window.innerHeight)?'hero_w.mp4':'hero_m.mp4';
+    hv.src=(window.innerWidth>window.innerHeight)?'hero_w_yukkuri.mp4':'hero_m_yukkuri.mp4';
     hv.addEventListener('canplay',function(){var p=hv.play();if(p&&p.then){p.then(function(){hv.classList.add('on')}).catch(function(){})}else{hv.classList.add('on')}},{once:true});
     hv.addEventListener('ended',function(){hv.classList.remove('on')});
     hv.load();
